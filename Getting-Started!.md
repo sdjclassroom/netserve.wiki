@@ -19,7 +19,7 @@ Key capabilities
 
 ---
 
-## Quickstart — Server (development)
+## Server Setup
 
 1. Install Python dependencies (use virtualenv recommended):
 
@@ -39,7 +39,7 @@ Server defaults to `0.0.0.0:5000`. Production deployments should run behind a WS
 
 ---
 
-## Quickstart — Client (build)
+## Client Setup
 
 Compile the client `netserve` (requires libcurl):
 
@@ -106,7 +106,7 @@ netserve download <file>
 
 ---
 
-## API Reference (essential endpoints)
+## API Reference
 
 This project intentionally keeps the HTTP API small and predictable. All endpoints below (except `/api/user/create`) use Basic Auth.
 
@@ -124,7 +124,7 @@ Notes: responses are JSON and include helpful error messages and HTTP status cod
 
 ---
 
-## Storage model
+## Storage Model
 
 To prevent collisions when many users upload files with identical visible filenames, Netserve stores assembled files on disk using a `stored_filename` that is guaranteed to be unique (for example, `file_id_originalname`). The public API and listings continue to expose the original `final_filename` so the user experience remains intuitive.
 
@@ -132,21 +132,13 @@ Metadata (`metadata.json`) maintains a small record per file including: `file_id
 
 ---
 
-## Security and operational considerations
+## Security Considerations
 
 * Use HTTPS in production to protect credentials in transit. Basic Auth is simple but should be used over TLS only.
 * Credentials are hashed on the server using `werkzeug.security.generate_password_hash`.
 * Server-side checks ensure only owners or explicitly shared users can download or delete files.
 * File permissions: assembled files are stored under the `uploads/complete` directory; ensure correct filesystem permissions for your deployment model.
 * For high-throughput or large-file workloads, monitor disk IO and configure chunk size appropriately. Chunking trades off memory footprint for throughput.
-
----
-
-## Troubleshooting
-
-* `413 Chunk too large`: client attempted to upload a chunk larger than 90 MB. The client is designed to split into 90 MB parts by default.
-* `403 Invalid credentials`: verify username/password and ensure the client uses Basic Auth.
-* `file not found on server` when downloading: verify the caller has access to that file (owner or shared) and that the file finished assembling.
 
 ---
 
