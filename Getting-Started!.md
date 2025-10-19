@@ -8,7 +8,7 @@ Netserve is a lightweight command-line client and complementary Flask server for
 
 ## Overview
 
-This wiki page is the canonical primer for developers and operators. It covers installation, core concepts, example workflows, API reference, and troubleshooting. The goal is to help you become productive quickly and to provide an auditable record of the system's behavior and expectations.
+This wiki page should go over most things about the project and is intended to be updated regularly.
 
 Key capabilities
 
@@ -16,12 +16,6 @@ Key capabilities
 * Per-file ownership and shareable access control
 * Safe on-disk storage that prevents filename collisions across users
 * Simple CLI client (`netserve`) with commands: `server`, `create`, `login`, `upload`, `list`, `share`, `delete`, `download`
-
-Terminology (select)
-
-* **Provenance**: metadata recording who uploaded a file and when; important for audits and accountability.
-* **Throughput**: the rate at which data moves through the system; chunking helps optimize throughput for large files.
-* **Idempotent operation**: an operation that can be repeated without changing the result beyond the initial application (for example `init_upload` returns a file id; uploading identical chunks twice should not corrupt final assembly).
 
 ---
 
@@ -66,7 +60,7 @@ export PATH="$HOME/.local/bin:$PATH"  # add to ~/.profile for persistence
 
 ---
 
-## Client Usage Examples
+## How To Use The Client
 
 Save credentials (local):
 
@@ -170,17 +164,27 @@ Please include unit tests or reproducible manual test steps for server logic cha
 
 ## License
 
-Choose a license that matches your intent. Example choices: MIT, Apache 2.0, or GPL. Add a `LICENSE` file to the repo root and update this wiki with the selected license.
+MIT License
+
+Copyright (c) 2025 Seth Jones
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ---
 
-## Next steps and roadmap ideas
-
-* Integrate `nlohmann/json` into the C++ client for robust JSON parsing.
-* Add `download_by_id` to the client for unambiguous downloads in automation scripts.
-* Add upload resume and verification (checksums) for integrity guarantees.
-* Consider server-side quota, retention policy, and audit logs for enterprise readiness.
-
----
-
-If you want, I can also create additional wiki pages for `API Reference` (detailed), `Architecture` (diagrams), `Admin Guide` (deploying behind gunicorn/nginx and backup strategies), or `Developer Guide` (how to run unit tests and add features). Which page should I create next?
