@@ -15,7 +15,7 @@ Key capabilities
 * Chunked, resumable uploads (90 MB chunk size by default)
 * Per-file ownership and shareable access control
 * Safe on-disk storage that prevents filename collisions across users
-* Simple CLI client (`netserve`) with commands: `serve`, `create`, `login`, `upload`, `list`, `share`, `delete`, `download`
+* Simple CLI client (`netserve`) with commands: `server`, `create`, `login`, `upload`, `list`, `share`, `delete`, `download`
 
 Terminology (select)
 
@@ -71,19 +71,19 @@ export PATH="$HOME/.local/bin:$PATH"  # add to ~/.profile for persistence
 Save credentials (local):
 
 ```bash
-netserve login alice password123
+netserve login <username> <password>
 ```
 
 Set server URL (persisted locally):
 
 ```bash
-netserve serve http://192.168.1.100:5000
+netserve server <URL>
 ```
 
 Upload a file (client will chunk automatically):
 
 ```bash
-netserve upload ./video.mp4
+netserve upload <directory>
 ```
 
 List your files (human readable sizes shown):
@@ -95,19 +95,19 @@ netserve list
 Share a file by id or filename with another user:
 
 ```bash
-netserve share abcdef12 username
+netserve share <file> <username>
 ```
 
 Delete a file (owner only):
 
 ```bash
-netserve delete abcdef12
+netserve delete <file>
 ```
 
 Download a file (saved to `~/Downloads` by default):
 
 ```bash
-netserve download report.pdf
+netserve download <file>
 ```
 
 ---
